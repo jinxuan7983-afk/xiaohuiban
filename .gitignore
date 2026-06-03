@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+venv/
+.venv/
+*.whl
+
+# Environment (contains secrets)
+.env
+.env.local
+.env.production
+
+# Node
+node_modules/
+dist/
+.npm
+*.tgz
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Storage (generated files)
+xiaohuiban-backend/storage/
+*.db
+*.sqlite3
+
+# Logs
+*.log
+logs/
+
+# Chroma
+chroma/
+*.chroma
+
+# Compiled
+*.pyo
+*.pyd
+
+# Local tooling
+.fastgraph/
+.serena/
+.zcode/
+.workbuddy/
