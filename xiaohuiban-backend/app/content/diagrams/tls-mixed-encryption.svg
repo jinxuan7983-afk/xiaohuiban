@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="800" height="430" fill="#ffffff"/>
+  <defs>
+    <marker id="arrT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4f6ef7"/>
+    </marker>
+    <marker id="arrT2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22b07d"/>
+    </marker>
+  </defs>
+  <text x="24" y="32" font-size="19" font-weight="bold" fill="#1f2937">HTTPS：混合加密如何协作（TLS 握手 + 数据传输）</text>
+
+  <!-- 客户端/服务器 -->
+  <rect x="60" y="70" width="130" height="46" rx="8" fill="#eff4ff" stroke="#4f6ef7" stroke-width="2"/>
+  <text x="125" y="98" font-size="14" text-anchor="middle" fill="#1f2937" font-weight="bold">客户端</text>
+  <rect x="610" y="70" width="130" height="46" rx="8" fill="#e8f7f1" stroke="#22b07d" stroke-width="2"/>
+  <text x="675" y="98" font-size="14" text-anchor="middle" fill="#1f2937" font-weight="bold">服务器</text>
+
+  <!-- 握手阶段 -->
+  <text x="24" y="148" font-size="13.5" font-weight="bold" fill="#4f6ef7">TLS 握手阶段（TCP 已建立，443 端口）</text>
+  <g font-size="11.5">
+    <line x1="194" y1="164" x2="606" y2="164" stroke="#4f6ef7" stroke-width="2" marker-end="url(#arrT)"/>
+    <text x="400" y="158" text-anchor="middle" fill="#1f2937">① ClientHello：随机数 + 支持的密码套件</text>
+    <line x1="606" y1="196" x2="194" y2="196" stroke="#22b07d" stroke-width="2" marker-end="url(#arrT2)"/>
+    <text x="400" y="190" text-anchor="middle" fill="#1f2937">② 证书（CA 私钥签名，内含服务器公钥）+ 服务器随机数</text>
+    <line x1="194" y1="228" x2="606" y2="228" stroke="#4f6ef7" stroke-width="2" marker-end="url(#arrT)"/>
+    <text x="400" y="222" text-anchor="middle" fill="#1f2937">③ 预主密钥（用"服务器公钥"加密传输 / ECDHE 协商）</text>
+    <rect x="230" y="244" width="340" height="30" rx="15" fill="#fde8e8" stroke="#ef4444" stroke-width="1.2"/>
+    <text x="400" y="264" text-anchor="middle" fill="#b91c1c" font-weight="bold">④ 双方由随机数 + 预主密钥导出"会话密钥"（对称）</text>
+  </g>
+  <text x="640" y="176" font-size="11" fill="#64748b">验证证书用</text>
+  <text x="640" y="192" font-size="11" fill="#64748b">CA 的公钥</text>
+
+  <!-- 数据阶段 -->
+  <text x="24" y="310" font-size="13.5" font-weight="bold" fill="#22b07d">数据传输阶段（对称加密）</text>
+  <rect x="150" y="326" width="500" height="44" rx="10" fill="#e8f7f1" stroke="#22b07d" stroke-width="1.8"/>
+  <text x="400" y="346" font-size="13" text-anchor="middle" fill="#047857" font-weight="bold">HTTP 报文 ←AES 会话密钥加密→ 密文（+MAC 保完整性）</text>
+  <text x="400" y="364" font-size="11" text-anchor="middle" fill="#475569">双向传输，快；密钥只有通信双方知道</text>
+
+  <!-- 底部要点 -->
+  <rect x="60" y="386" width="680" height="34" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="400" y="408" font-size="12.5" text-anchor="middle" fill="#475569">为什么要混合：非对称加密安全但慢（约慢千倍）只用来"传钥匙"；对称加密快，用来"传数据"</text>
+</svg>

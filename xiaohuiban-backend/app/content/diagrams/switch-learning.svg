@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="800" height="430" fill="#ffffff"/>
+  <defs>
+    <marker id="arr6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <text x="24" y="32" font-size="19" font-weight="bold" fill="#1f2937">交换机自学习：先学"源"，再查"目的"</text>
+
+  <!-- 交换机 -->
+  <rect x="220" y="120" width="220" height="110" rx="10" fill="#eff4ff" stroke="#4f6ef7" stroke-width="2"/>
+  <text x="330" y="152" font-size="15" text-anchor="middle" fill="#1f2937" font-weight="bold">交换机 S</text>
+  <g font-size="11.5" text-anchor="middle" fill="#64748b">
+    <text x="265" y="175">端口1</text><text x="315" y="175">端口2</text><text x="365" y="175">端口3</text><text x="415" y="175">端口4</text>
+  </g>
+  <g>
+    <circle cx="265" cy="192" r="4" fill="#4f6ef7"/><circle cx="315" cy="192" r="4" fill="#22b07d"/>
+    <circle cx="365" cy="192" r="4" fill="#f59e0b"/><circle cx="415" cy="192" r="4" fill="#94a3b8"/>
+  </g>
+
+  <!-- 主机 -->
+  <g font-size="13" text-anchor="middle">
+    <rect x="225" y="310" width="80" height="40" rx="8" fill="#e8f7f1" stroke="#22b07d" stroke-width="1.8"/><text x="265" y="335" fill="#1f2937">A</text>
+    <rect x="275" y="310" width="80" height="40" rx="8" fill="#e8f7f1" stroke="#22b07d" stroke-width="1.8"/><text x="315" y="335" fill="#1f2937">B</text>
+    <rect x="325" y="310" width="80" height="40" rx="8" fill="#e8f7f1" stroke="#22b07d" stroke-width="1.8"/><text x="365" y="335" fill="#1f2937">C</text>
+    <rect x="375" y="310" width="80" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8"/><text x="415" y="335" fill="#94a3b8">D</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="1.8">
+    <line x1="265" y1="310" x2="265" y2="196"/>
+    <line x1="315" y1="310" x2="315" y2="196"/>
+    <line x1="365" y1="310" x2="365" y2="196"/>
+    <line x1="415" y1="310" x2="415" y2="196"/>
+  </g>
+
+  <!-- 帧 A→B -->
+  <rect x="60" y="180" width="130" height="30" rx="15" fill="#22b07d" opacity="0.9"/>
+  <text x="125" y="200" font-size="12" text-anchor="middle" fill="#ffffff" font-weight="bold">帧：A → B</text>
+  <line x1="192" y1="195" x2="258" y2="195" stroke="#64748b" stroke-width="2" marker-end="url(#arr6)"/>
+  <text x="150" y="165" font-size="12.5" fill="#1f2937" font-weight="bold">① 帧从端口 1 进入</text>
+
+  <!-- 泛洪 -->
+  <g stroke="#ef4444" stroke-width="2" stroke-dasharray="5 3">
+    <line x1="315" y1="196" x2="315" y2="304" marker-end="url(#arr6)"/>
+    <line x1="365" y1="196" x2="365" y2="304" marker-end="url(#arr6)"/>
+  </g>
+  <text x="345" y="262" font-size="12.5" fill="#ef4444" font-weight="bold">查目的 B：表里没有 → 泛洪到其他所有端口</text>
+
+  <!-- 转发表 -->
+  <rect x="520" y="90" width="240" height="130" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="640" y="116" font-size="14" text-anchor="middle" fill="#1f2937" font-weight="bold">转发表（MAC 地址表）</text>
+  <line x1="535" y1="128" x2="745" y2="128" stroke="#cbd5e1"/>
+  <g font-size="13" text-anchor="middle">
+    <text x="615" y="152" fill="#1f2937">MAC = A</text><text x="695" y="152" fill="#4f6ef7" font-weight="bold">端口 1</text>
+    <text x="615" y="180" fill="#64748b">…（待学习）</text><text x="695" y="180" fill="#64748b">…</text>
+  </g>
+  <text x="640" y="206" font-size="11.5" text-anchor="middle" fill="#047857">② 学习：源 MAC = A 从端口 1 进入 → 登记 A↔1</text>
+
+  <!-- 规则 -->
+  <rect x="60" y="368" width="680" height="46" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="400" y="388" font-size="13" text-anchor="middle" fill="#1f2937" font-weight="bold">两条规则：① 收到帧先学习"源 MAC ↔ 入端口"　② 查"目的 MAC"：有则定向转发 / 目的在本端口则丢弃 / 没有则泛洪</text>
+  <text x="400" y="407" font-size="12" text-anchor="middle" fill="#64748b">B 回帧给 A 时：学习 B↔2，查 A 命中 → 只发端口 1（此后 A、B 通信不再泛洪）</text>
+</svg>
