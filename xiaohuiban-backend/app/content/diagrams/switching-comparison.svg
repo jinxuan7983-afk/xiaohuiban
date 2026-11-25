@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 460" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="780" height="460" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <text x="24" y="34" font-size="19" font-weight="bold" fill="#1f2937">三种交换方式对比</text>
+
+  <!-- ========== 电路交换 ========== -->
+  <text x="24" y="80" font-size="15" font-weight="bold" fill="#4f6ef7">电路交换</text>
+  <text x="110" y="80" font-size="12.5" fill="#64748b">先建立专用通路，传输期间独占，结束释放</text>
+  <g>
+    <rect x="130" y="95" width="64" height="34" rx="6" fill="#eff4ff" stroke="#4f6ef7" stroke-width="1.5"/>
+    <text x="162" y="117" font-size="13" text-anchor="middle" fill="#1f2937">A</text>
+    <rect x="300" y="95" width="64" height="34" rx="6" fill="#eff4ff" stroke="#4f6ef7" stroke-width="1.5"/>
+    <text x="332" y="117" font-size="13" text-anchor="middle" fill="#1f2937">交换</text>
+    <rect x="470" y="95" width="64" height="34" rx="6" fill="#eff4ff" stroke="#4f6ef7" stroke-width="1.5"/>
+    <text x="502" y="117" font-size="13" text-anchor="middle" fill="#1f2937">交换</text>
+    <rect x="640" y="95" width="64" height="34" rx="6" fill="#eff4ff" stroke="#4f6ef7" stroke-width="1.5"/>
+    <text x="672" y="117" font-size="13" text-anchor="middle" fill="#1f2937">B</text>
+    <line x1="194" y1="112" x2="300" y2="112" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="364" y1="112" x2="470" y2="112" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="534" y1="112" x2="640" y2="112" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="196" y="88" width="442" height="10" rx="5" fill="#22b07d" opacity="0.85"/>
+    <text x="417" y="150" font-size="12" text-anchor="middle" fill="#22b07d" font-weight="bold">一条连续专用的物理通路（绿色段被本次通信独占）</text>
+  </g>
+
+  <line x1="24" y1="172" x2="756" y2="172" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- ========== 报文交换 ========== -->
+  <text x="24" y="200" font-size="15" font-weight="bold" fill="#f59e0b">报文交换</text>
+  <text x="110" y="200" font-size="12.5" fill="#64748b">整个报文完整存储后再转发，无需建立连接</text>
+  <g>
+    <rect x="130" y="215" width="64" height="34" rx="6" fill="#fef3e2" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="162" y="237" font-size="13" text-anchor="middle" fill="#1f2937">A</text>
+    <rect x="300" y="215" width="64" height="34" rx="6" fill="#fef3e2" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="332" y="237" font-size="13" text-anchor="middle" fill="#1f2937">交换</text>
+    <rect x="470" y="215" width="64" height="34" rx="6" fill="#fef3e2" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="502" y="237" font-size="13" text-anchor="middle" fill="#1f2937">交换</text>
+    <rect x="640" y="215" width="64" height="34" rx="6" fill="#fef3e2" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="672" y="237" font-size="13" text-anchor="middle" fill="#1f2937">B</text>
+    <line x1="194" y1="232" x2="300" y2="232" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="364" y1="232" x2="470" y2="232" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="534" y1="232" x2="640" y2="232" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="196" y="225" width="100" height="14" rx="4" fill="#f59e0b" opacity="0.85"/>
+    <rect x="366" y="252" width="100" height="14" rx="4" fill="#f59e0b" opacity="0.55"/>
+    <line x1="246" y1="246" x2="246" y2="268" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+    <text x="300" y="262" font-size="12" text-anchor="middle" fill="#b45309">整报文先完整存入节点</text>
+    <text x="300" y="278" font-size="12" text-anchor="middle" fill="#b45309">（大报文 → 缓存压力大、时延高）</text>
+  </g>
+
+  <line x1="24" y1="296" x2="756" y2="296" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- ========== 分组交换 ========== -->
+  <text x="24" y="324" font-size="15" font-weight="bold" fill="#22b07d">分组交换</text>
+  <text x="110" y="324" font-size="12.5" fill="#64748b">报文切成短分组，以分组为单位流水线存储转发（互联网采用）</text>
+  <g>
+    <rect x="130" y="339" width="64" height="34" rx="6" fill="#e8f7f1" stroke="#22b07d" stroke-width="1.5"/>
+    <text x="162" y="361" font-size="13" text-anchor="middle" fill="#1f2937">A</text>
+    <rect x="300" y="339" width="64" height="34" rx="6" fill="#e8f7f1" stroke="#22b07d" stroke-width="1.5"/>
+    <text x="332" y="361" font-size="13" text-anchor="middle" fill="#1f2937">路由器</text>
+    <rect x="470" y="339" width="64" height="34" rx="6" fill="#e8f7f1" stroke="#22b07d" stroke-width="1.5"/>
+    <text x="502" y="361" font-size="13" text-anchor="middle" fill="#1f2937">路由器</text>
+    <rect x="640" y="339" width="64" height="34" rx="6" fill="#e8f7f1" stroke="#22b07d" stroke-width="1.5"/>
+    <text x="672" y="361" font-size="13" text-anchor="middle" fill="#1f2937">B</text>
+    <line x1="194" y1="356" x2="300" y2="356" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="364" y1="356" x2="470" y2="356" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="534" y1="356" x2="640" y2="356" stroke="#94a3b8" stroke-width="2"/>
+    <!-- 段1上的分组 -->
+    <rect x="196" y="332" width="30" height="12" rx="3" fill="#22b07d" opacity="0.9"/>
+    <rect x="230" y="332" width="30" height="12" rx="3" fill="#22b07d" opacity="0.7"/>
+    <rect x="264" y="332" width="30" height="12" rx="3" fill="#22b07d" opacity="0.5"/>
+    <!-- 段2上的分组（流水线错位） -->
+    <rect x="366" y="356" width="30" height="12" rx="3" fill="#22b07d" opacity="0.9"/>
+    <rect x="400" y="356" width="30" height="12" rx="3" fill="#22b07d" opacity="0.7"/>
+    <rect x="434" y="356" width="30" height="12" rx="3" fill="#22b07d" opacity="0.5"/>
+    <!-- 段3上的分组 -->
+    <rect x="536" y="380" width="30" height="12" rx="3" fill="#22b07d" opacity="0.9"/>
+    <rect x="570" y="380" width="30" height="12" rx="3" fill="#22b07d" opacity="0.7"/>
+    <rect x="604" y="380" width="30" height="12" rx="3" fill="#22b07d" opacity="0.5"/>
+    <text x="417" y="424" font-size="12" text-anchor="middle" fill="#047857" font-weight="bold">各段链路同时传输不同分组 → 流水线并行，总时延 ≈ (p + k − 1) × 单分组发送时延</text>
+  </g>
+
+  <text x="390" y="450" font-size="12.5" text-anchor="middle" fill="#64748b">连续大量数据且通信时间长 → 电路交换；突发式数据 → 分组交换最优</text>
+</svg>

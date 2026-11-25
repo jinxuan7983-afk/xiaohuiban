@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="780" height="340" fill="#ffffff"/>
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <text x="24" y="34" font-size="19" font-weight="bold" fill="#1f2937">数据经受的四种时延</text>
+
+  <!-- 发送方 -->
+  <rect x="30" y="80" width="96" height="56" rx="8" fill="#eff4ff" stroke="#4f6ef7" stroke-width="1.8"/>
+  <text x="78" y="104" font-size="14" text-anchor="middle" fill="#1f2937">发送方</text>
+  <text x="78" y="122" font-size="11.5" text-anchor="middle" fill="#64748b">主机/路由器</text>
+
+  <!-- 链路1 -->
+  <line x1="126" y1="108" x2="300" y2="108" stroke="#4f6ef7" stroke-width="10" opacity="0.25"/>
+  <line x1="126" y1="108" x2="300" y2="108" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr2)"/>
+  <rect x="150" y="70" width="126" height="24" rx="12" fill="#4f6ef7"/>
+  <text x="213" y="87" font-size="12.5" text-anchor="middle" fill="#ffffff" font-weight="bold">① 发送时延</text>
+  <text x="213" y="140" font-size="12" text-anchor="middle" fill="#4f6ef7" font-weight="bold">数据长度 ÷ 发送速率</text>
+  <text x="213" y="156" font-size="11.5" text-anchor="middle" fill="#64748b">把所有比特推上链路</text>
+
+  <!-- 链路传播段 -->
+  <line x1="300" y1="108" x2="470" y2="108" stroke="#22b07d" stroke-width="10" opacity="0.22"/>
+  <line x1="300" y1="108" x2="470" y2="108" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr2)"/>
+  <rect x="315" y="70" width="126" height="24" rx="12" fill="#22b07d"/>
+  <text x="378" y="87" font-size="12.5" text-anchor="middle" fill="#ffffff" font-weight="bold">② 传播时延</text>
+  <text x="378" y="140" font-size="12" text-anchor="middle" fill="#047857" font-weight="bold">信道长度 ÷ 电磁波速率</text>
+  <text x="378" y="156" font-size="11.5" text-anchor="middle" fill="#64748b">比特在链路上跑完全程</text>
+
+  <!-- 路由器 -->
+  <rect x="470" y="72" width="110" height="72" rx="8" fill="#fef3e2" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="525" y="94" font-size="13" text-anchor="middle" fill="#1f2937">路由器</text>
+  <circle cx="497" cy="116" r="5" fill="#f59e0b" opacity="0.85"/>
+  <circle cx="497" cy="130" r="5" fill="#f59e0b" opacity="0.55"/>
+  <circle cx="497" cy="130" r="5" fill="#f59e0b" opacity="0.3"/>
+  <text x="525" y="162" font-size="12" text-anchor="middle" fill="#b45309" font-weight="bold">③ 处理时延</text>
+  <text x="525" y="178" font-size="12" text-anchor="middle" fill="#b45309" font-weight="bold">④ 排队时延</text>
+  <text x="525" y="194" font-size="11.5" text-anchor="middle" fill="#64748b">查表转发 + 队列等待</text>
+
+  <!-- 链路2 -->
+  <line x1="580" y1="108" x2="700" y2="108" stroke="#22b07d" stroke-width="10" opacity="0.22"/>
+  <line x1="580" y1="108" x2="700" y2="108" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr2)"/>
+
+  <!-- 目的 -->
+  <rect x="700" y="80" width="56" height="56" rx="8" fill="#eff4ff" stroke="#4f6ef7" stroke-width="1.8"/>
+  <text x="728" y="112" font-size="13.5" text-anchor="middle" fill="#1f2937">目的</text>
+
+  <!-- 总时延公式 -->
+  <rect x="150" y="228" width="480" height="52" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="390" y="250" font-size="14.5" text-anchor="middle" fill="#1f2937" font-weight="bold">总时延 = 发送 + 传播 + 处理 + 排队</text>
+  <text x="390" y="270" font-size="12" text-anchor="middle" fill="#64748b">大文件/低速链路 → 发送时延主导；小报文/长链路 → 传播时延主导</text>
+
+  <text x="390" y="316" font-size="12.5" text-anchor="middle" fill="#64748b">高速链路只降低发送时延；传播时延只取决于距离与波速</text>
+</svg>

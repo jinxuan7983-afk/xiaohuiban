@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="800" height="400" fill="#ffffff"/>
+  <text x="24" y="32" font-size="19" font-weight="bold" fill="#1f2937">IPv4 数据报首部格式（固定部分 20 字节）</text>
+  <text x="700" y="60" font-size="11.5" fill="#94a3b8">← 32 bit 宽 →</text>
+
+  <g font-size="12.5" text-anchor="middle">
+    <!-- 行1 -->
+    <rect x="180" y="76" width="65" height="36" rx="3" fill="#dbe7ff" stroke="#4f6ef7"/><text x="212" y="99" fill="#1f2937">版本</text>
+    <rect x="245" y="76" width="65" height="36" rx="3" fill="#dbe7ff" stroke="#4f6ef7"/><text x="277" y="99" fill="#1f2937">首部长度</text>
+    <rect x="310" y="76" width="130" height="36" rx="3" fill="#dbe7ff" stroke="#4f6ef7"/><text x="375" y="99" fill="#1f2937">区分服务</text>
+    <rect x="440" y="76" width="260" height="36" rx="3" fill="#dbe7ff" stroke="#4f6ef7"/><text x="570" y="99" fill="#1f2937">总长度（单位：1 字节）</text>
+    <!-- 行2 -->
+    <rect x="180" y="116" width="260" height="36" rx="3" fill="#dbe7ff" stroke="#4f6ef7"/><text x="310" y="139" fill="#1f2937">标识（同一数据报的分片相同）</text>
+    <rect x="440" y="116" width="65" height="36" rx="3" fill="#fde8e8" stroke="#ef4444"/><text x="472" y="139" fill="#b91c1c">标志</text>
+    <rect x="505" y="116" width="195" height="36" rx="3" fill="#fde8e8" stroke="#ef4444"/><text x="602" y="139" fill="#b91c1c">片偏移（单位：8 字节）</text>
+    <!-- 行3 -->
+    <rect x="180" y="156" width="130" height="36" rx="3" fill="#dbe7ff" stroke="#4f6ef7"/><text x="245" y="179" fill="#1f2937">TTL</text>
+    <rect x="310" y="156" width="130" height="36" rx="3" fill="#dbe7ff" stroke="#4f6ef7"/><text x="375" y="179" fill="#1f2937">协议</text>
+    <rect x="440" y="156" width="260" height="36" rx="3" fill="#dbe7ff" stroke="#4f6ef7"/><text x="570" y="179" fill="#1f2937">首部校验和（只管首部）</text>
+    <!-- 行4/5 -->
+    <rect x="180" y="196" width="520" height="36" rx="3" fill="#e8f7f1" stroke="#22b07d"/><text x="440" y="219" fill="#047857">源 IP 地址（32 bit）</text>
+    <rect x="180" y="236" width="520" height="36" rx="3" fill="#e8f7f1" stroke="#22b07d"/><text x="440" y="259" fill="#047857">目的 IP 地址（32 bit）</text>
+    <!-- 可变部分 -->
+    <rect x="180" y="276" width="520" height="30" rx="3" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4 2"/>
+    <text x="440" y="296" fill="#64748b">可选字段（0~40 字节）+ 填充 → 首部长度 4 字节的整数倍</text>
+  </g>
+
+  <!-- 关键考点标注 -->
+  <g font-size="11.5" fill="#475569">
+    <text x="24" y="99">单位 4 字节，</text><text x="24" y="115">值 5~15</text>
+    <text x="24" y="139">DF 不许分片</text><text x="24" y="155">MF 后面还有片</text>
+    <text x="24" y="179">逐跳减 1，</text><text x="24" y="195">为 0 丢弃</text>
+    <text x="24" y="219">TCP=6</text><text x="24" y="235">UDP=17</text>
+  </g>
+
+  <g font-size="12.5">
+    <rect x="180" y="330" width="520" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="440" y="351" text-anchor="middle" fill="#1f2937" font-weight="bold">三个单位陷阱：首部长度按 4 B 计、总长度按 1 B 计、片偏移按 8 B 计</text>
+    <text x="440" y="371" text-anchor="middle" fill="#64748b">首部之下是数据部分（交给上层）；分片时每片都自带完整 20 B 首部</text>
+  </g>
+</svg>
