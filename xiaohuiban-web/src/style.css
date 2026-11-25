@@ -1,0 +1,62 @@
+/* ═══════════════════════════════════════════════════
+   style.css — 全局样式入口
+   所有设计令牌和基础样式在 tokens.css 中定义
+   ═══════════════════════════════════════════════════ */
+
+/* Markdown 内容样式 */
+.message-content pre {
+  /* 代码块底色不随主题变浅，配合 github-dark 的浅色代码文字 */
+  background: var(--color-code-block-bg);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  overflow-x: auto;
+}
+
+.message-content code {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+}
+
+.message-content p {
+  margin-bottom: var(--space-2);
+}
+
+.message-content p:last-child {
+  margin-bottom: 0;
+}
+
+.message-content img {
+  max-width: 100%;
+  border-radius: var(--radius-md);
+}
+
+.message-content blockquote {
+  border-left: 3px solid var(--color-accent-primary);
+  padding-left: var(--space-4);
+  margin: var(--space-2) 0;
+  color: var(--color-text-secondary);
+}
+
+.message-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: var(--space-2) 0;
+}
+
+.message-content th,
+.message-content td {
+  border: 1px solid var(--color-border-subtle);
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+}
+
+.message-content th {
+  background: var(--color-bg-elevated);
+}
+
+.message-content ul,
+.message-content ol {
+  padding-left: var(--space-6);
+  margin-bottom: var(--space-2);
+}

@@ -1,0 +1,314 @@
+/* ═══════════════════════════════════════════════════
+   校慧伴 Design System — CSS Custom Properties
+   "Indigo Restraint" — 靛蓝克制主题
+
+   设计方向（frontend-design: Brutally minimal）
+   · 极致留白，信息密度低
+   · 单一强调色：靛蓝 #5b8def（仅用于关键动作与激活态）
+   · 中性灰阶微染强调色，整体统一有呼吸感
+   · 以细边框而非阴影/发光建立层次
+
+   对比度校验：
+   · 深色：--color-on-accent(#0a0d14) on 主色(#5b8def) ≈ 5.9:1 AA
+   · 浅色：--color-on-accent(#ffffff) on 主色(#3f6ec4) ≈ 4.96:1 AA
+   ═══════════════════════════════════════════════════ */
+
+:root {
+  /* ── 中性灰阶（微染靛蓝）── */
+  --color-bg-primary: #0a0d14;
+  --color-bg-secondary: #12161f;
+  --color-bg-elevated: #181d28;
+  --color-bg-hover: #212736;
+  --color-bg-glass: #12161f;
+  --color-overlay-scrim: rgba(8, 11, 18, 0.82);
+  /* 顶栏吸顶时的半透明底色 */
+  --color-header-bg: rgba(10, 13, 20, 0.8);
+  /* 背景装饰网格点（AppLayout 点阵） */
+  --color-grid-dot: rgba(150, 180, 240, 0.06);
+  /* 登录页背景氛围光晕（AnimatedGradient 的径向渐变） */
+  --color-ambient-glow: rgba(91, 141, 239, 0.07);
+  /* 代码块底色：highlight.js 固定使用 github-dark（浅色代码文字），
+     故代码块底色在浅色主题下也需保持深色，否则代码不可读 */
+  --color-code-block-bg: #161b26;
+
+  /* ── 强调色：靛蓝 ── */
+  --color-accent-primary: #5b8def;
+  --color-accent-primary-soft: rgba(91, 141, 239, 0.14);
+  --color-accent-primary-hover: #7ba3f5;
+  /* 辅助色为同色系深靛蓝，仅作渐变次色，不承担强调职责 */
+  --color-accent-secondary: #4372c4;
+  --color-accent-secondary-soft: rgba(67, 114, 196, 0.14);
+  --color-accent-glow: rgba(91, 141, 239, 0.25);
+  --color-accent-secondary-glow: rgba(67, 114, 196, 0.25);
+
+  --color-text-primary: #e6ebf2;
+  --color-text-secondary: #8b97a8;
+  --color-text-muted: #5d6879;
+  --color-text-inverse: #0a0d14;
+  /* 强调色（靛蓝）之上的文字 → 深色，对比度约 5.9:1 */
+  --color-on-accent: #0a0d14;
+
+  /* 状态色：去饱和的莫兰迪色，保留语义但克制 */
+  --color-success: #6bbf8f;
+  --color-success-soft: rgba(107, 191, 143, 0.13);
+  --color-warning: #d9a55f;
+  --color-warning-soft: rgba(217, 165, 95, 0.13);
+  --color-danger: #d48080;
+  --color-danger-soft: rgba(212, 128, 128, 0.13);
+
+  /* 边框：微染靛蓝 */
+  --color-border-subtle: rgba(150, 180, 240, 0.09);
+  --color-border-default: rgba(150, 180, 240, 0.16);
+  --color-border-strong: rgba(150, 180, 240, 0.26);
+
+  /* Resource type accent colors — 低饱和莫兰迪色，仅作弱区分 */
+  --color-type-document: #7f9fd1;
+  --color-type-quiz: #c9a875;
+  --color-type-mindmap: #9b8ac4;
+  --color-type-code: #6fb093;
+  --color-type-video: #c18080;
+  --color-type-reading: #c48fb0;
+
+  --color-type-document-soft: rgba(127, 159, 209, 0.12);
+  --color-type-quiz-soft: rgba(201, 168, 117, 0.12);
+  --color-type-mindmap-soft: rgba(155, 138, 196, 0.12);
+  --color-type-code-soft: rgba(111, 176, 147, 0.12);
+  --color-type-video-soft: rgba(193, 128, 128, 0.12);
+  --color-type-reading-soft: rgba(196, 143, 176, 0.12);
+  --color-type-neutral-soft: rgba(139, 151, 168, 0.1);
+
+  --color-chart-cyan: #8b97a8;
+
+  /* 热力图 5 级色阶 — 靛蓝明暗递进 */
+  --color-heat-0: rgba(150, 180, 240, 0.06);
+  --color-heat-1: rgba(91, 141, 239, 0.22);
+  --color-heat-2: rgba(91, 141, 239, 0.42);
+  --color-heat-3: rgba(91, 141, 239, 0.65);
+  --color-heat-4: #5b8def;
+
+  /* 文本选区底色 */
+  --color-selection: rgba(91, 141, 239, 0.26);
+
+  /* ── Typography ── */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-family-display: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  --font-family-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+
+  --font-size-xs: 0.75rem;      /* 12px */
+  --font-size-sm: 0.8125rem;    /* 13px */
+  --font-size-base: 0.9375rem;  /* 15px */
+  --font-size-md: 1rem;         /* 16px */
+  --font-size-lg: 1.125rem;     /* 18px */
+  --font-size-xl: 1.5rem;       /* 24px */
+  --font-size-2xl: 2rem;        /* 32px */
+  --font-size-3xl: 2.75rem;     /* 44px */
+  --font-size-hero: 4rem;       /* 64px */
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.25;
+  --line-height-base: 1.6;
+  --line-height-relaxed: 1.75;
+
+  --letter-spacing-tight: -0.01em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.02em;
+  --letter-spacing-wider: 0.06em;
+
+  /* ── Spacing (4px base grid) ──
+     大档位放宽以强化留白；0-5 / 1-5 为紧凑徽章保留的半格 */
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 72px;
+  --space-20: 96px;
+  --space-24: 120px;
+
+  /* ── Border Radius ──
+     极简采用小圆角：锐利、克制，仅头像/圆点用全圆 */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+
+  /* ── Shadows & Glows ──
+     移除彩色光晕，改为极淡投影；层次主要靠边框建立 */
+  --shadow-sm: 0 1px 2px rgba(4, 7, 13, 0.5);
+  --shadow-md: 0 2px 8px rgba(4, 7, 13, 0.45);
+  --shadow-lg: 0 4px 16px rgba(4, 7, 13, 0.5);
+  --shadow-xl: 0 8px 32px rgba(4, 7, 13, 0.55);
+
+  --glow-accent: 0 0 0 1px rgba(91, 141, 239, 0.28);
+  --glow-secondary: 0 0 0 1px rgba(67, 114, 196, 0.28);
+  --glow-card: 0 0 0 1px var(--color-border-subtle);
+
+  /* ── Transitions ── */
+  --transition-fast: 120ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-bounce: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ── Z-Index Scale ── */
+  --z-sidebar: 200;
+  --z-header: 100;
+  --z-overlay: 500;
+  --z-modal: 600;
+  --z-toast: 700;
+  --z-tooltip: 800;
+}
+
+/* ═══════════════════════════════════════════════════
+   浅色主题 — 微冷白 + 靛蓝
+   由 <html data-theme="light"> 触发。
+   浅底上主色加深至 #3f6ec4，以保证白字对比度约 4.96:1。
+   ═══════════════════════════════════════════════════ */
+[data-theme="light"] {
+  --color-bg-primary: #f8f9fb;
+  --color-bg-secondary: #ffffff;
+  --color-bg-elevated: #f1f3f7;
+  --color-bg-hover: #e8ebf1;
+  --color-bg-glass: #ffffff;
+  --color-overlay-scrim: rgba(30, 40, 60, 0.4);
+  --color-header-bg: rgba(248, 249, 251, 0.85);
+  --color-grid-dot: rgba(40, 60, 100, 0.07);
+  --color-ambient-glow: rgba(63, 110, 196, 0.05);
+  /* 浅色主题下代码块仍保持深色底，配合 github-dark 的浅色代码文字 */
+  --color-code-block-bg: #181d28;
+
+  --color-accent-primary: #3f6ec4;
+  --color-accent-primary-soft: rgba(63, 110, 196, 0.1);
+  --color-accent-primary-hover: #2f5aa8;
+  --color-accent-secondary: #6b8fd0;
+  --color-accent-secondary-soft: rgba(107, 143, 208, 0.12);
+  --color-accent-glow: rgba(63, 110, 196, 0.22);
+  --color-accent-secondary-glow: rgba(107, 143, 208, 0.22);
+
+  --color-text-primary: #171b24;
+  --color-text-secondary: #545c6b;
+  --color-text-muted: #868e9e;
+  --color-text-inverse: #f8f9fb;
+  /* 强调色（深靛蓝）之上的文字 → 白色，对比度约 4.96:1 */
+  --color-on-accent: #ffffff;
+
+  --color-success: #3d7d59;
+  --color-success-soft: rgba(61, 125, 89, 0.1);
+  --color-warning: #8a5f1c;
+  --color-warning-soft: rgba(138, 95, 28, 0.1);
+  --color-danger: #a03f3f;
+  --color-danger-soft: rgba(160, 63, 63, 0.1);
+
+  --color-border-subtle: rgba(30, 45, 75, 0.1);
+  --color-border-default: rgba(30, 45, 75, 0.17);
+  --color-border-strong: rgba(30, 45, 75, 0.27);
+
+  --color-type-document: #4a6b96;
+  --color-type-quiz: #8f6a37;
+  --color-type-mindmap: #6b5a93;
+  --color-type-code: #47795f;
+  --color-type-video: #934d4c;
+  --color-type-reading: #865976;
+
+  --color-type-document-soft: rgba(74, 107, 150, 0.1);
+  --color-type-quiz-soft: rgba(143, 106, 55, 0.1);
+  --color-type-mindmap-soft: rgba(107, 90, 147, 0.1);
+  --color-type-code-soft: rgba(71, 121, 95, 0.1);
+  --color-type-video-soft: rgba(147, 77, 76, 0.1);
+  --color-type-reading-soft: rgba(134, 89, 118, 0.1);
+  --color-type-neutral-soft: rgba(84, 92, 107, 0.08);
+
+  --color-chart-cyan: #545c6b;
+
+  --color-heat-0: rgba(23, 27, 36, 0.05);
+  --color-heat-1: rgba(23, 27, 36, 0.16);
+  --color-heat-2: rgba(23, 27, 36, 0.32);
+  --color-heat-3: rgba(23, 27, 36, 0.52);
+  --color-heat-4: #171b24;
+
+  --color-selection: rgba(63, 110, 196, 0.16);
+
+  --shadow-sm: 0 1px 2px rgba(23, 27, 36, 0.06);
+  --shadow-md: 0 2px 8px rgba(23, 27, 36, 0.08);
+  --shadow-lg: 0 4px 16px rgba(23, 27, 36, 0.1);
+  --shadow-xl: 0 8px 32px rgba(23, 27, 36, 0.12);
+
+  --glow-accent: 0 0 0 1px rgba(63, 110, 196, 0.22);
+  --glow-secondary: 0 0 0 1px rgba(107, 143, 208, 0.22);
+  --glow-card: 0 0 0 1px var(--color-border-subtle);
+}
+
+/* ── Global Reset ── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  letter-spacing: var(--letter-spacing-normal);
+  overflow-x: hidden;
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--color-bg-primary);
+}
+
+/* ── Scrollbar Styling ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-default);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-strong);
+}
+
+/* ── Selection ── */
+::selection {
+  background: var(--color-selection);
+  color: var(--color-text-primary);
+}
+
+/* ── Focus Ring ── */
+:focus-visible {
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
